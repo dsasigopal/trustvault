@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrustVault - Dashboard</title>
+</head>
+<body>
+    <h2>Upload Document</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="Document Title" required><br><br>
+        <input type="file" name="file" required><br><br>
+        <button type="submit">Upload</button>
+    </form>
+
+    <hr>
+
+    <h2>Owned Documents</h2>
+    <ul>
+        {% for doc in owned_docs %}
+            <li>
+                {{ doc.title }} - 
+                <a href="{{ url_for('main.view_document', doc_id=doc.id) }}">View</a> | 
+                <a href="{{ url_for('main.download_document', doc_id=doc.id) }}">Download</a>
+                <br>
+                <form action="{{ url_for('main.share_document') }}" method="POST">
+                    <input type="hidden" name="document_id" value="{{ doc.id }}">
+                    <input type="email" name="target_email" placeholder="Share with email" required>
+                    <select name="permission">
+                        <option value="view">View Only</option>
+                        <option value="download">Download</option>
+                    </select>
+                    <button type="submit">Share</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <h2>Shared With Me</h2>
+    <ul>
+        {% for doc, permission in shared_docs %}
+            <li>
+                {{ doc.title }} (Permission: {{ permission.upper() }}) - 
+                <a href="{{ url_for('main.view_document', doc_id=doc.id) }}">View</a>
+                {% if permission == 'download' %}
+                    | <a href="{{ url_for('main.download_document', doc_id=doc.id) }}">Download</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+    <a href="{{ url_for('main.audit_logs') }}">View Audit Log</a> | <a href="{{ url_for('main.logout') }}">Logout</a>
+</body>
+</html>

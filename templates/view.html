@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Document - {{ doc.title }}</title>
+</head>
+<body>
+    <h2>{{ doc.title }}</h2>
+    <p>File: {{ doc.filename }}</p>
+    <a href="{{ url_for('main.download_document', doc_id=doc.id) }}">Download File</a> | 
+    <a href="{{ url_for('main.index') }}">Back to Dashboard</a>
+</body>
+</html>

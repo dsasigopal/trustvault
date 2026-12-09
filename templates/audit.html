@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audit Logs</title>
+</head>
+<body>
+    <h2>Audit Logs</h2>
+    <table border="1">
+        <tr>
+            <th>Actor ID</th>
+            <th>Action</th>
+            <th>Document ID</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.actor_id }}</td>
+            <td>{{ log.action }}</td>
+            <td>{{ log.document_id }}</td>
+            <td>{{ log.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('main.index') }}">Back to Dashboard</a>
+</body>
+</html>
