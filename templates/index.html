@@ -1,55 +1,690 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>TrustVault - Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustVault | Secure Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f6fc;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 255px;
+            background: #101d36;
+            color: white;
+            padding: 28px 18px;
+            position: fixed;
+            height: 100vh;
+            top: 0;
+            left: 0;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: #38bdf8;
+            padding: 5px 12px 35px;
+        }
+
+        .brand span {
+            color: white;
+        }
+
+        .nav-title {
+            color: #8292ae;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 15px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px 13px;
+            margin: 5px 0;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #1e3a5f;
+            color: #38bdf8;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 30px;
+            left: 18px;
+            right: 18px;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 30px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            color: #14213d;
+        }
+
+        .topbar p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .profile {
+            background: white;
+            padding: 11px 17px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000008;
+            color: #334155;
+            font-size: 13px;
+        }
+
+        /* WELCOME BANNER */
+        .welcome {
+            background: linear-gradient(120deg, #12366b, #087bb8, #06b6d4);
+            border-radius: 18px;
+            padding: 32px;
+            color: white;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 25px #087bb833;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            color: #dbeafe;
+            line-height: 1.7;
+        }
+
+        /* STAT CARDS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px #00000008;
+            border: 1px solid #e8edf5;
+        }
+
+        .stat-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 26px;
+            color: #14213d;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        /* SECTIONS */
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 18px #00000008;
+            border: 1px solid #e8edf5;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            color: #14213d;
+        }
+
+        .section-header span {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* UPLOAD */
+        .upload-box {
+            border: 2px dashed #a5c8eb;
+            background: #f5faff;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 13px;
+        }
+
+        .upload-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .upload-box h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .upload-box p {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="file"],
+        select {
+            padding: 11px;
+            border: 1px solid #dbe3ef;
+            border-radius: 8px;
+            background: white;
+            font-family: inherit;
+            font-size: 13px;
+            max-width: 100%;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: linear-gradient(90deg, #087bb8, #06b6d4);
+            color: white;
+            border: none;
+            padding: 11px 23px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #087bb844;
+        }
+
+        /* DOCUMENTS */
+        .document {
+            border: 1px solid #e8edf5;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+            transition: 0.3s;
+        }
+
+        .document:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 5px 15px #00000008;
+        }
+
+        .document-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .document-name {
+            font-weight: 600;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .document-icon {
+            font-size: 22px;
+            margin-right: 9px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .action-link {
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            color: #087bb8;
+            padding: 8px 12px;
+            background: #eaf6ff;
+            border-radius: 7px;
+        }
+
+        .share-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            padding-top: 13px;
+            border-top: 1px solid #edf1f7;
+        }
+
+        .share-form input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .share-form select {
+            min-width: 110px;
+        }
+
+        .share-form button {
+            padding: 9px 17px;
+            font-size: 12px;
+        }
+
+        .permission {
+            color: #087bb8;
+            font-size: 11px;
+            background: #eaf6ff;
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                width: calc(100% - 190px);
+                padding: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 15px;
+            }
+
+            .brand {
+                padding: 5px 10px 15px;
+            }
+
+            .nav-title,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .layout {
+                display: block;
+            }
+
+            .main {
+                margin: 0;
+                width: 100%;
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome {
+                padding: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h2>Upload Document</h2>
-    <form method="POST" enctype="multipart/form-data">
-        <input type="text" name="title" placeholder="Document Title" required><br><br>
-        <input type="file" name="file" required><br><br>
-        <button type="submit">Upload</button>
-    </form>
 
-    <hr>
+<div class="layout">
 
-    <h2>Owned Documents</h2>
-    <ul>
-        {% for doc in owned_docs %}
-            <li>
-                {{ doc.title }} - 
-                <a href="{{ url_for('main.view_document', doc_id=doc.id) }}">View</a> | 
-                <a href="{{ url_for('main.download_document', doc_id=doc.id) }}">Download</a>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">🛡 Trust<span>Vault</span></div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <a href="{{ url_for('main.index') }}" class="nav-link active">
+            ◈ &nbsp; Dashboard
+        </a>
+
+        <a href="#upload" class="nav-link">
+            ↑ &nbsp; Upload Documents
+        </a>
+
+        <a href="#owned" class="nav-link">
+            ▤ &nbsp; My Documents
+        </a>
+
+        <a href="#shared" class="nav-link">
+            ⇄ &nbsp; Shared With Me
+        </a>
+
+        <div class="nav-title">SECURITY</div>
+
+        <a href="{{ url_for('main.audit_logs') }}" class="nav-link">
+            ◉ &nbsp; Audit Logs
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('main.logout') }}" class="nav-link">
+                ↪ &nbsp; Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your documents securely in one place.</p>
+            </div>
+
+            <div class="profile">
+                🟢 &nbsp; Secure Workspace
+            </div>
+        </div>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <h2>Welcome to TrustVault! 👋</h2>
+            <p>
+                Your documents. Your privacy. Your control.
                 <br>
-                <form action="{{ url_for('main.share_document') }}" method="POST">
-                    <input type="hidden" name="document_id" value="{{ doc.id }}">
-                    <input type="email" name="target_email" placeholder="Share with email" required>
-                    <select name="permission">
-                        <option value="view">View Only</option>
-                        <option value="download">Download</option>
-                    </select>
-                    <button type="submit">Share</button>
+                Store, manage and share your important documents securely.
+            </p>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📁</div>
+                <h3>{{ owned_docs|length }}</h3>
+                <p>My Documents</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🤝</div>
+                <h3>{{ shared_docs|length }}</h3>
+                <p>Shared Documents</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔐</div>
+                <h3>Active</h3>
+                <p>Workspace Status</p>
+            </div>
+
+        </section>
+
+        <!-- UPLOAD -->
+        <section class="section" id="upload">
+
+            <div class="section-header">
+                <h2>📤 Upload Document</h2>
+                <span>Secure File Upload</span>
+            </div>
+
+            <div class="upload-box">
+
+                <div class="upload-icon">☁️</div>
+
+                <h3>Upload Your Documents</h3>
+
+                <p>Select a document and give it a title.</p>
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Enter Document Title"
+                        required
+                    >
+
+                    <input
+                        type="file"
+                        name="file"
+                        required
+                    >
+
+                    <button type="submit">
+                        Upload Securely ↑
+                    </button>
+
                 </form>
-            </li>
-        {% endfor %}
-    </ul>
 
-    <hr>
+            </div>
+        </section>
 
-    <h2>Shared With Me</h2>
-    <ul>
-        {% for doc, permission in shared_docs %}
-            <li>
-                {{ doc.title }} (Permission: {{ permission.upper() }}) - 
-                <a href="{{ url_for('main.view_document', doc_id=doc.id) }}">View</a>
-                {% if permission == 'download' %}
-                    | <a href="{{ url_for('main.download_document', doc_id=doc.id) }}">Download</a>
-                {% endif %}
-            </li>
-        {% endfor %}
-    </ul>
+        <!-- OWNED DOCUMENTS -->
+        <section class="section" id="owned">
 
-    <hr>
-    <a href="{{ url_for('main.audit_logs') }}">View Audit Log</a> | <a href="{{ url_for('main.logout') }}">Logout</a>
+            <div class="section-header">
+                <h2>📂 My Documents</h2>
+                <span>{{ owned_docs|length }} Documents</span>
+            </div>
+
+            {% for doc in owned_docs %}
+
+                <div class="document">
+
+                    <div class="document-top">
+
+                        <div class="document-name">
+                            <span class="document-icon">📄</span>
+                            {{ doc.title }}
+                        </div>
+
+                        <div class="actions">
+
+                            <a class="action-link"
+                               href="{{ url_for('main.view_document', doc_id=doc.id) }}">
+                                👁 View
+                            </a>
+
+                            <a class="action-link"
+                               href="{{ url_for('main.download_document', doc_id=doc.id) }}">
+                                ⬇ Download
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <form class="share-form"
+                          action="{{ url_for('main.share_document') }}"
+                          method="POST">
+
+                        <input
+                            type="hidden"
+                            name="document_id"
+                            value="{{ doc.id }}"
+                        >
+
+                        <input
+                            type="email"
+                            name="target_email"
+                            placeholder="Enter email to share"
+                            required
+                        >
+
+                        <select name="permission">
+                            <option value="view">View Only</option>
+                            <option value="download">Download</option>
+                        </select>
+
+                        <button type="submit">Share →</button>
+
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    📂 No documents uploaded yet.
+                    <br><br>
+                    Upload your first document above!
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- SHARED DOCUMENTS -->
+        <section class="section" id="shared">
+
+            <div class="section-header">
+                <h2>🤝 Shared With Me</h2>
+                <span>{{ shared_docs|length }} Documents</span>
+            </div>
+
+            {% for doc, permission in shared_docs %}
+
+                <div class="document">
+
+                    <div class="document-top">
+
+                        <div class="document-name">
+                            <span class="document-icon">📄</span>
+                            {{ doc.title }}
+                        </div>
+
+                        <div class="actions">
+
+                            <span class="permission">
+                                {{ permission.upper() }}
+                            </span>
+
+                            <a class="action-link"
+                               href="{{ url_for('main.view_document', doc_id=doc.id) }}">
+                                👁 View
+                            </a>
+
+                            {% if permission == 'download' %}
+
+                                <a class="action-link"
+                                   href="{{ url_for('main.download_document', doc_id=doc.id) }}">
+                                    ⬇ Download
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    📭 No documents have been shared with you yet.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <footer>
+            🛡 TrustVault — Your Documents. Your Privacy. Your Control.
+            <br><br>
+            © 2026 TrustVault. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
 </body>
 </html>
