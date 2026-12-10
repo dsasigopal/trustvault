@@ -1,16 +1,270 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>TrustVault - Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustVault | Secure Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at top left, #173b66, transparent 40%),
+                linear-gradient(135deg, #07111f, #101d32, #07111f);
+            color: white;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 42px 35px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            animation: appear 0.7s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            font-size: 30px;
+            letter-spacing: 1px;
+            color: #60a5fa;
+        }
+
+        .logo p {
+            color: #a9b8ca;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #a9b8ca;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            color: #d5e2f1;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid #34465e;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+
+        input::placeholder {
+            color: #8293a9;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #60a5fa;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37,99,235,0.35);
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #a9b8ca;
+            font-size: 14px;
+        }
+
+        .register a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register a:hover {
+            text-decoration: underline;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #8192a8;
+        }
+
+        @media(max-width: 480px) {
+            .login-container {
+                padding: 32px 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h2>Login</h2>
-    <form method="POST">
-        <input type="email" name="email" placeholder="Email" required><br><br>
-        <input type="password" name="password" placeholder="Password" required><br><br>
-        <button type="submit">Login</button>
-    </form>
-    <br>
-    <a href="{{ url_for('main.register') }}">Need an account? Register</a>
+
+    <div class="login-container">
+
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+            <h1>TrustVault</h1>
+            <p>Your documents. Your privacy. Your control.</p>
+        </div>
+
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Login to access your secure document vault.</p>
+
+        <form action="{{ url_for('main.login') }}" method="POST">
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle"
+                        onclick="togglePassword()">
+                        SHOW
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login Securely →
+            </button>
+
+        </form>
+
+        <div class="register">
+            Don't have an account?
+            <a href="{{ url_for('main.register') }}">Create Account</a>
+        </div>
+
+        <div class="security-note">
+            🛡️ Secure access to your personal documents
+            <br><br>
+            © 2026 TrustVault
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".toggle");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "HIDE";
+            } else {
+                password.type = "password";
+                button.textContent = "SHOW";
+            }
+        }
+    </script>
+
 </body>
 </html>
