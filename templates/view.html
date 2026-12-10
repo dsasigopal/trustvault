@@ -1,12 +1,226 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>View Document - {{ doc.title }}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ doc.title }} | TrustVault</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e8f3fa, #dceaf5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 40, 80, 0.12);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            color: #087eb5;
+        }
+
+        .logo span {
+            color: #172d46;
+        }
+
+        .subtitle {
+            color: #8291a3;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .document-icon {
+            font-size: 55px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        h2 {
+            color: #172d46;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 23px;
+        }
+
+        .details {
+            background: #f3f8fc;
+            border: 1px solid #e0edf5;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .details p {
+            margin: 12px 0;
+            color: #536579;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .details strong {
+            color: #172d46;
+        }
+
+        .status {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .download {
+            background: linear-gradient(135deg, #087eb5, #08b5d1);
+            color: white;
+        }
+
+        .download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(8, 126, 181, 0.25);
+        }
+
+        .back {
+            background: #eaf0f6;
+            color: #263c52;
+        }
+
+        .back:hover {
+            background: #dce7f0;
+            transform: translateY(-3px);
+        }
+
+        .security {
+            text-align: center;
+            margin-top: 30px;
+            color: #8291a3;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #9aa8b6;
+            font-size: 12px;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h2>{{ doc.title }}</h2>
-    <p>File: {{ doc.filename }}</p>
-    <a href="{{ url_for('main.download_document', doc_id=doc.id) }}">Download File</a> | 
-    <a href="{{ url_for('main.index') }}">Back to Dashboard</a>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="logo">🛡 Trust<span>Vault</span></div>
+            <p class="subtitle">Your documents. Your privacy. Your control.</p>
+        </div>
+
+        <div class="document-icon">📄</div>
+
+        <h2>{{ doc.title }}</h2>
+
+        <div class="details">
+
+            <p>
+                <strong>Document Title:</strong>
+                {{ doc.title }}
+            </p>
+
+            <p>
+                <strong>File Name:</strong>
+                {{ doc.filename }}
+            </p>
+
+            <p>
+                <strong>Security Status:</strong>
+                <span class="status">● Secure Document</span>
+            </p>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="{{ url_for('main.download_document', doc_id=doc.id) }}"
+               class="btn download">
+                ⬇ Download Document
+            </a>
+
+            <a href="{{ url_for('main.index') }}"
+               class="btn back">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+        <div class="security">
+            🔒 Your documents are managed securely with TrustVault.
+        </div>
+
+        <footer>
+            © 2026 TrustVault | Secure Document Management
+        </footer>
+
+    </div>
+
 </body>
 </html>
+```
