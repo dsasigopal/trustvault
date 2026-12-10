@@ -1,16 +1,300 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>TrustVault - Register</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustVault | Create Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            color: white;
+            background:
+                radial-gradient(circle at top left, #173b66, transparent 40%),
+                linear-gradient(135deg, #07111f, #101d32, #07111f);
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 35px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            animation: appear 0.7s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .logo h1 {
+            color: #60a5fa;
+            font-size: 29px;
+        }
+
+        .logo p {
+            color: #a9b8ca;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #a9b8ca;
+            font-size: 14px;
+            margin-bottom: 23px;
+        }
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #d5e2f1;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid #34465e;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+
+        input::placeholder {
+            color: #8293a9;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #60a5fa;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 9px;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37,99,235,0.35);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 23px;
+            color: #a9b8ca;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .security-note {
+            text-align: center;
+            color: #8192a8;
+            font-size: 12px;
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 480px) {
+            .register-container {
+                padding: 28px 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h2>Register</h2>
-    <form method="POST">
-        <input type="email" name="email" placeholder="Email" required><br><br>
-        <input type="password" name="password" placeholder="Password" required><br><br>
-        <button type="submit">Register</button>
+
+<div class="register-container">
+
+    <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        <h1>TrustVault</h1>
+        <p>Your documents. Your privacy. Your control.</p>
+    </div>
+
+    <h2>Create Your Account</h2>
+    <p class="subtitle">Join TrustVault and secure your documents.</p>
+
+    <form action="{{ url_for('main.register') }}" method="POST">
+
+        <div class="input-group">
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password</label>
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required>
+                <button type="button" class="toggle"
+                    onclick="togglePassword('password', this)">
+                    SHOW
+                </button>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="confirm_password">Confirm Password</label>
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="confirm_password"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required>
+                <button type="button" class="toggle"
+                    onclick="togglePassword('confirm_password', this)">
+                    SHOW
+                </button>
+            </div>
+        </div>
+
+        <button type="submit" class="register-btn">
+            Create Account →
+        </button>
+
     </form>
-    <br>
-    <a href="{{ url_for('main.login') }}">Already have an account? Login</a>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="{{ url_for('main.login') }}">Login Here</a>
+    </div>
+
+    <div class="security-note">
+        🛡️ Your security is our priority.
+        <br>
+        © 2026 TrustVault
+    </div>
+
+</div>
+
+<script>
+    function togglePassword(id, button) {
+        const field = document.getElementById(id);
+
+        if (field.type === "password") {
+            field.type = "text";
+            button.textContent = "HIDE";
+        } else {
+            field.type = "password";
+            button.textContent = "SHOW";
+        }
+    }
+
+    document.querySelector("form").addEventListener("submit", function(e) {
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirm_password").value;
+
+        if (password !== confirm) {
+            e.preventDefault();
+            alert("Passwords do not match!");
+        }
+    });
+</script>
+
 </body>
 </html>
